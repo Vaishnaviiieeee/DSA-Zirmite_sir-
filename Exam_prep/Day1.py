@@ -54,56 +54,192 @@
 
 # l1.display()
 
+# Linked List
 
-count = 0
+# class Node:
+#     def __init__(self, data):
+#         self.data = data
+#         self.next = None
 
-def merge_sort(arr):
+# head = None
 
-    global count
+# # Insert a node
+# def insert(data):
+#     global head
+#     new = Node(data)
 
-    if len(arr) > 1:
+#     if head is None:
+#         head = new
+#     else:
+#         temp = head
+#         while temp.next:
+#             temp = temp.next
+#         temp.next = new
 
-        mid = len(arr) // 2
+# # Display linked list
+# def display():
+#     temp = head
 
-        left = arr[:mid]
-        right = arr[mid:]
+#     while temp:
+#         print(temp.data, end=" -> ")
+#         temp = temp.next
 
-        merge_sort(left)
-        merge_sort(right)
+#     print("None")
 
-        i = 0
-        j = 0
-        k = 0
+# # Delete a node
+# def delete(key):
+#     global head
+#     temp = head
 
-        while i < len(left) and j < len(right):
+#     if temp and temp.data == key:
+#         head = temp.next
+#         return
 
-            if left[i] < right[j]:
-                arr[k] = left[i]
-                i += 1
-            else:
-                arr[k] = right[j]
-                j += 1
+#     prev = None
 
-            k += 1
+#     while temp and temp.data != key:
+#         prev = temp
+#         temp = temp.next
 
-        while i < len(left):
-            arr[k] = left[i]
-            i += 1
-            k += 1
+#     if temp:
+#         prev.next = temp.next
+#     else:
+#         print("Element not found")
 
-        while j < len(right):
-            arr[k] = right[j]
-            j += 1
-            k += 1
+# # Search an element
+# def search(key):
+#     temp = head
 
-        count += 1
+#     while temp:
+#         if temp.data == key:
+#             print("Element found")
+#             return
+#         temp = temp.next
+
+#     print("Element not found")
 
 
-arr = [28, 17, 44, 5, 10, 81, 11]
+# # Main program
+# insert(10)
+# insert(20)
+# insert(30)
 
-print("Original Array:", arr)
+# print("Original Linked List:")
+# display()
 
-merge_sort(arr)
+# delete(20)
 
-print("Sorted Array:", arr)
-print("Number of Merges:", count)
+# print("After Deletion:")
+# display()
+
+# print("Searching:")
+# search(30)
+
+# class Node:
+#     def __init__(self,data):
+#         self.data=data
+#         self.next=None
+# head = None
+
+# def insert(data):
+#     global head
+#     new_node=Node(data)
+#     if head is None:
+#         head=new_node
+#     else:
+#         temp=head    
+#         while temp.next:
+#            temp=temp.next
+#         temp.next = new_node
+# def display():
+#     temp=head
+#     while temp:
+#         print(temp.data,end="->")
+#         temp=temp.next
+#     print("None")
+# insert(10)
+# insert(20)
+# insert(30)
+# print("linked list:")    
+# display()
+
+stack = []
+MAX = 5  # capacity
+
+
+def push(data):  # add on top
+    if len(stack) == MAX:
+        print("Stack is full")
+    else:
+        stack.append(data)
+        print("Inserted:", data)
+
+
+def pop():  # remove top
+    if len(stack) == 0:
+        print("Stack is empty")
+    else:
+        print("Deleted:", stack.pop())
+
+
+def peek():  # view top
+    if len(stack) == 0:
+        print("Stack is empty")
+    else:
+        print("Top element:", stack[-1])
+
+
+def display():
+    print("Stack:", stack)
+
+
+def is_empty():
+    if len(stack) == 0:
+        print("Stack is empty")
+    else:
+        print("Stack is not empty")
+
+
+def is_full():
+    if len(stack) == MAX:
+        print("Stack is full")
+    else:
+        print("Stack is not full")
+
+
+def count():
+    print("Total elements:", len(stack))
+
+
+def total():
+    print("Sum:", sum(stack))
+
+
+def maximum():
+    if len(stack) == 0:
+        print("Stack is empty")
+    else:
+        print("Maximum:", max(stack))
+
+
+def display_reverse():
+    print("Top to bottom:")
+    for i in range(len(stack) - 1, -1, -1):
+        print(stack[i])
+
+
+# --- calls and their output ---
+push(10)  # push() -> Inserted: 10
+push(20)  # push() -> Inserted: 20
+push(30)  # push() -> Inserted: 30
+display()  # display() -> Stack: [10, 20, 30]
+peek()  # peek() -> Top element: 30
+count()  # count() -> Total elements: 3
+total()  # total() -> Sum: 60
+maximum()  # maximum() -> Maximum: 30
+is_empty()  # is_empty() -> Stack is not empty
+is_full()  # is_full() -> Stack is not full
+display_reverse()
+# display_reverse() -> Top to bottom: | 30 | 20 | 10
+pop()  # pop() -> Deleted: 30
+display()  # display() -> Stack: [10, 20]
