@@ -243,3 +243,42 @@ display_reverse()
 # display_reverse() -> Top to bottom: | 30 | 20 | 10
 pop()  # pop() -> Deleted: 30
 display()  # display() -> Stack: [10, 20]
+print("Average:", sum(stack)/len(stack))
+
+# def selection_sort(arr): # pick the smallest
+#     comparisons = 0
+#     swaps = 0
+#     n = len(arr)
+#     for i in range(n):
+#         min_index = i
+#         for j in range(i + 1, n):
+#             comparisons += 1
+#         if arr[j] < arr[min_index]:
+#             min_index = j
+#         if min_index != i:
+#             arr[i], arr[min_index] = arr[min_index], arr[i]
+#         swaps += 1
+#     print("Selection sorted:", arr)
+#     print("Selection comparisons:", comparisons)
+#     print("Selection swaps:", swaps)
+# # --- main program ---
+# arr = [5, 3, 8, 2, 1]
+# print("List is:", arr)
+# print("After selection sort:")
+# selection_sort(arr)
+
+# def selection_descending(arr):
+#     n = len(arr)
+#     for i in range(n):
+#         max_index = i
+#         for j in range(i + 1, n):
+#             if arr[j] > arr[max_index]:
+#                  max_index = j
+#         arr[i], arr[max_index] = arr[max_index], arr[i]
+#     print("Selection descending:", arr)
+# # --- main program ---
+# arr = [5, 3, 8, 2, 1]
+# print("List is:", arr)
+# print("In descending order:")
+# selection_descending(arr)
+
